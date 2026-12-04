@@ -28,6 +28,51 @@
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/responsive.css">
 
+    <!-- Research dropdown in the menu + jump targets for its two items -->
+    <style>
+        #navigation.menu-two .navbar-nav > li.has-sub-menu { position: relative; }
+        #navigation.menu-two .navbar-nav > li.has-sub-menu > ul.sub-menu {
+            padding: 0;
+            min-width: 100%;
+            white-space: nowrap;
+            background-color: transparent;
+        }
+        #navigation.menu-two .navbar-nav > li .sub-menu li a {
+            display: block;
+            padding: 20px 18px;
+            font-size: 14px;
+            color: #fff;
+            background-color: #596d7f;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        #navigation.menu-two .navbar-nav > li .sub-menu li a:hover {
+            padding-bottom: 20px;
+            background-color: #41586d;
+        }
+        .research-row ~ .research-row { margin-top: 60px; }
+        .anchor-offset { display: block; position: relative; top: -110px; visibility: hidden; }
+        /* keep the menu's space when it sticks to the top, so jumps land in the right place */
+        @media (min-width: 1200px) { .home-two #navigation { min-height: 76px; } }
+        @media (min-width: 992px) and (max-width: 1199px) {
+            #navigation.menu-two .navbar-nav > li .sub-menu li a,
+            #navigation.menu-two .navbar-nav > li .sub-menu li a:hover { padding: 16px 10px; font-size: 12px; }
+            .home-two #navigation { min-height: 64px; }
+            .research-row .section-title h1 { font-size: 40px; }
+        }
+        @media (max-width: 991px) {
+            #navigation.menu-two .navbar-nav > li.has-sub-menu > ul.sub-menu {
+                display: block;
+                position: static;
+                animation: none;
+            }
+            #navigation.menu-two .navbar-nav > li .sub-menu li a,
+            #navigation.menu-two .navbar-nav > li .sub-menu li a:hover {
+                padding: 10px 15px 10px 35px;
+                font-size: 13px;
+            }
+        }
+    </style>
+
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700|Sacramento" rel="stylesheet">
 
@@ -84,7 +129,13 @@
                             <ul class="nav navbar-nav">
                                 <li class=" scroll current"><a href="#home-banner">Home</a></li>
                                 <li class="scroll"><a href="#about">About me</a></li>
-                                <li class="scroll"><a href="#research">Research</a></li>
+                                <li class="scroll has-sub-menu"><a href="#research">Research</a>
+                                    <ul class="sub-menu">
+                                        <li><a href="#working-papers">Working papers</a></li>
+                                        <li><a href="#publications">Publications</a></li>
+                                        <li><a href="#ongoing-projects">Ongoing projects</a></li>
+                                    </ul>
+                                </li>
                                 <li class="scroll"><a href="#cv">Curriculum Viate</a></li>
                                 <li class="scroll"><a href="#resources">Resources</a></li>
                                 <li class="scroll"><a href="#contact">Contact</a></li>
@@ -104,7 +155,7 @@
                         </div>
                     </div>
                     <div class="col-md-8">
-                        <div class="about-info">
+                        <div class="about-info" style="font-size: 16px; line-height: 26px;">
                             <p> 
                          I am a researcher at <a href="https://www.ifau.se/">The Institute for Evaluation of Labour Market and Education Policy</a> (IFAU). I am also a part-time lecturer (assistant professor) at the <a href="https://economics.ed.ac.uk/">School of Economics, University of Edinburgh</a> as well as affiliated with the <a href="https://www.ucls.nek.uu.se/">Uppsala Center for Labor Studies</a> and the <a href="https://www.rfberlin.com/author/jcederlof/"> Rockwool Foundation Berlin</a>. I defended my PhD thesis <a href="http://uu.diva-portal.org/smash/get/diva2:1416004/FULLTEXT02.pdf"> Job Loss: Consequences and Labor Market Policy</a> at Uppsala University for which I received an honorable mention in the <a href="https://research.upjohn.org/dissertation_awards/">Upjohn Institute Dissertation Award</a> and <a href="https://www.kva.se/sv/nyheter/priser-och-medalj-delas-ut-av-akademien">The Royal Swedish Academy of Sciences Arnbergska Prize</a>. </p>
          <p> My main research interests lies first and foremost within labor economics and applied econometrics. Much of my research focuses on questions surrounding job loss and unemployment; its consequences for individual workers and how various labor market polices could be used and affect subsequent labor market outcomes.
@@ -123,10 +174,12 @@
 
 <div id="research" class="contact-section bg-color section-padding">
 <div class="container">
-<div class="row">
+
+<span id="working-papers" class="anchor-offset"></span>
+<div class="row research-row">
 <div class="col-md-4">
 <div class="section-title">
-<h1>Research</h1>
+<h1>Working papers</h1>
 </div>
 </div>
 <div class="col-md-8">
@@ -137,8 +190,7 @@
 <h4><a href="mailto:jonas.cederlof@ifau.uu.se?subject=Unemployment%20Insurance%20Duration%20and%20Labor%20Supply%3A%20A%20Registered%20Report&body=Dear%20Jonas%2C%0D%0A%0D%0AI%20would%20be%20interested%20in%20receiving%20a%20copy%20of%20your%20paper%3A%20Unemployment%20Insurance%20Duration%20and%20Labor%20Supply%3A%20A%20Registered%20Report.%0D%0A%0D%0ABest%20regards%2C">
   Unemployment Insurance Duration and Labor Supply: A Registered Report
 </a></h4>
-<h5>with <a href="https://www.uu.se/kontakt-och-organisation/personal?query=N21-2294">Gabriel Nilsen</a> and <a href="https://sites.google.com/site/johanvikstroemshomepage/home">Johan Vikström</a> <br>
-         <span style="color: red; font-weight: bold;">NEW PAPER</span>  </h5>
+<h5>with <a href="https://www.uu.se/kontakt-och-organisation/personal?query=N21-2294">Gabriel Nilsen</a> and <a href="https://sites.google.com/site/johanvikstroemshomepage/home">Johan Vikström</a> </h5>
 <p> <a class="card-title mb-0" data-toggle="collapse" href="#collapseRR" role="button" aria-expanded="false" aria-controls="collapseExample">[Abstract]</a> &nbsp  <a href="mailto:jonas.cederlof@ifau.uu.se?subject=Unemployment%20Insurance%20Duration%20and%20Labor%20Supply%3A%20A%20Registered%20Report&body=Dear%20Jonas%2C%0D%0A%0D%0AI%20would%20be%20interested%20in%20receiving%20a%20copy%20of%20your%20paper%3A%20Unemployment%20Insurance%20Duration%20and%20Labor%20Supply%3A%20A%20Registered%20Report.%0D%0A%0D%0ABest%20regards%2C">[Email for draft]</a> <br>
 
             <div class="collapse" id="collapseRR">
@@ -166,7 +218,7 @@ Duration? Evidence from Job Seeker Activity Reports</a></h4>
 </div>
 <hr>
 <div class="exprience-info">
-<h4><a href="https://drive.google.com/file/d/1x9W55A9JLE8doGSlsfGYdJpVAstoMXNi/view?usp=sharing" target="_blank"> Unemployment Benefits and Active Labor Market Policy: Evidence from a Policy Discontinuity </a></h4> 
+<h4><a href="https://drive.google.com/file/d/1x9W55A9JLE8doGSlsfGYdJpVAstoMXNi/view?usp=sharing" target="_blank"> Beyond Benefit Duration: Financial Incentives and Activation in Unemployment Insurance </a></h4> 
 <h5> Revise & Resubmit for <b>Labour Economics</b>  </h5>
  <p> <a class="card-title mb-0" data-toggle="collapse" href="#collapseUI" role="button" aria-expanded="false" aria-controls="collapseExample">[Abstract]</a> <br>  
             <div class="collapse" id="collapseUI">
@@ -197,7 +249,34 @@ Coverage : <a href="https://theworkplacereport.cmail19.com/t/ViewEmail/d/BE56AD2
 </div>
 </div>
 
+<!-- START: Extended Unemployment Benefits and the Hazard to Employment (commented out, not deleted)
 <hr>
+<div class="exprience-info">
+<h4><a href="https://www.ifau.se/globalassets/pdf/se/2020/wp-2020-25-extended-unemployment-benefits-and-the-hazard-to-employment.pdf" target="_blank"> Extended Unemployment Benefits and the Hazard to Employment </a></h4>
+<p> <b>Dormant:</b> superseded by ``Unemployment Benefits and Active Labor Market Policy''<br> <a class="card-title mb-0" data-toggle="collapse" href="#collapseUI" role="button" aria-expanded="false" aria-controls="collapseExample">[Abstract]</a> &nbsp   <a href="https://www.ifau.se/globalassets/pdf/se/2020/r-2020-24-effekter-av-forlangd-arbetsloshetsersattning-pa-arbetsutbud.pdf">[Policy report (Swedish)]</a>  <br>
+Coverage : <a href="https://www.arbetsvarlden.se/hogre-ersattning-gav-inte-langre-arbetsloshet/"> Arbetsvärlden </a> ,  <a href="https://www.dagensarena.se/opinion/manniskor-gor-inte-alltid-som-nationalekonomin-sager/"> Dagens Arena </a>, <a href="https://arbetet.se/2021/02/23/moderaterna-fornedrar-de-arbetslosa/"> Arbetet </a> 
+
+            <div class="collapse" id="collapseUI">
+              <div>
+            <p>Previous studies estimating the effect of generosity of unemployment insurance (UI) on unemployment duration has found that as job-seekers approach benefit exhaustion the probability of leaving unemployment increases sharply. Such ``spikes'' in the hazard rate has generally been interpreted as shirking among job-seekers timing their employment to coincide with benefit exhaustion. This, however, has been called into question by Card et al. (2007b) who claim that such spikes rather reflect flight out of the labor force as benefits run out. This paper revisits this debate by studying a 30 week UI benefit extension in Sweden and its effects on unemployment duration, duration on UI as well as the timing of employment. As the UI extension is predicated upon a job-seeker having a child below the age of 18 at the time of regular UI exhaustion this provides quasi-experimental variation which I exploit using a regression discontinuity design. I find that although increasing potential UI duration by 30 weeks increases actual take up by about 2.7 weeks, overall duration in unemployment and the probability of employment is largely unaffected. Moreover, I find no evidence of job-seekers manipulating the hazard to employment such that it coincides with UI benefit exhaustion.</p>
+              </div>
+            </div>
+        </p>
+</div>
+ END: Extended Unemployment Benefits (commented out) -->
+
+</div>
+</div><!-- row: working papers -->
+
+<span id="publications" class="anchor-offset"></span>
+<div class="row research-row">
+<div class="col-md-4">
+<div class="section-title">
+<h1>Publications</h1>
+</div>
+</div>
+<div class="col-md-8">
+
 <div class="exprience-info">
 <h4><a href="https://academic.oup.com/jeea/advance-article/doi/10.1093/jeea/jvaf055/8376631?utm_source=authortollfreelink&utm_campaign=jeea&utm_medium=email" target="_blank"> The Role of Caseworkers: Job Finding, Job Quality and Determinants of Value-Added</a></h4>
 <h5>with <a href="https://www.ifau.se/Om-IFAU/Organisation/ledning/martin-soderstrom/">Martin Söderström</a> and <a href="https://sites.google.com/site/johanvikstroemshomepage/home">Johan Vikström</a>
@@ -232,33 +311,27 @@ Coverage : <a href="https://theworkplacereport.cmail19.com/t/ViewEmail/d/BE56AD2
             </div>
         </p>
 </div>
-<hr>
 
-
-<div class="exprience-info">
-<h4><a href="https://www.ifau.se/globalassets/pdf/se/2020/wp-2020-25-extended-unemployment-benefits-and-the-hazard-to-employment.pdf" target="_blank"> Extended Unemployment Benefits and the Hazard to Employment </a></h4>
-<p> <b>Dormant:</b> superseded by ``Unemployment Benefits and Active Labor Market Policy''<br> <a class="card-title mb-0" data-toggle="collapse" href="#collapseUI" role="button" aria-expanded="false" aria-controls="collapseExample">[Abstract]</a> &nbsp   <a href="https://www.ifau.se/globalassets/pdf/se/2020/r-2020-24-effekter-av-forlangd-arbetsloshetsersattning-pa-arbetsutbud.pdf">[Policy report (Swedish)]</a>  <br>
-Coverage : <a href="https://www.arbetsvarlden.se/hogre-ersattning-gav-inte-langre-arbetsloshet/"> Arbetsvärlden </a> ,  <a href="https://www.dagensarena.se/opinion/manniskor-gor-inte-alltid-som-nationalekonomin-sager/"> Dagens Arena </a>, <a href="https://arbetet.se/2021/02/23/moderaterna-fornedrar-de-arbetslosa/"> Arbetet </a> 
-
-            <div class="collapse" id="collapseUI">
-              <div>
-            <p>Previous studies estimating the effect of generosity of unemployment insurance (UI) on unemployment duration has found that as job-seekers approach benefit exhaustion the probability of leaving unemployment increases sharply. Such ``spikes'' in the hazard rate has generally been interpreted as shirking among job-seekers timing their employment to coincide with benefit exhaustion. This, however, has been called into question by Card et al. (2007b) who claim that such spikes rather reflect flight out of the labor force as benefits run out. This paper revisits this debate by studying a 30 week UI benefit extension in Sweden and its effects on unemployment duration, duration on UI as well as the timing of employment. As the UI extension is predicated upon a job-seeker having a child below the age of 18 at the time of regular UI exhaustion this provides quasi-experimental variation which I exploit using a regression discontinuity design. I find that although increasing potential UI duration by 30 weeks increases actual take up by about 2.7 weeks, overall duration in unemployment and the probability of employment is largely unaffected. Moreover, I find no evidence of job-seekers manipulating the hazard to employment such that it coincides with UI benefit exhaustion.</p>
-              </div>
-            </div>
-        </p>
 </div>
-<hr>
-<br>
-<div class="text-info">
-<h3>Ongoing projects (selection) </h3>
+</div><!-- row: publications -->
+
+<span id="ongoing-projects" class="anchor-offset"></span>
+<div class="row research-row">
+<div class="col-md-4">
+<div class="section-title">
+<h1>Ongoing projects</h1>
 </div>
+</div>
+<div class="col-md-8">
+
               <div class="subheading mb-3">The effect of locally provided job search support for the unemployed (with <a href="https://sites.google.com/view/simon-ek">Simon Ek</a> and Josefine Andersson)</div>
               <div class="subheading mb-3"> Unemployment Insurance and the Selection into Unemployment (with <a href="https://sites.google.com/site/peterfredrikssonuu/">Peter Fredriksson</a> and <a href="https://www.uu.se/kontakt-och-organisation/personal?query=N17-1139">Martin Häggkvist</a>)</div>
 
 </div>
-</div>
-</div>
-</div>
+</div><!-- row: ongoing projects -->
+
+</div><!-- container -->
+</div><!-- research section -->
 
 
 

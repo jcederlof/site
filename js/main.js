@@ -134,7 +134,7 @@ function Scroll() {
     var winTop      =   $(window).scrollTop();
     var rangeTop    =   200;
     var rangeBottom =   500;
-    $('.navbar-nav').find('.scroll a').each(function(){
+    $('.navbar-nav').find('.scroll > a').each(function(){
         contentTop.push( $( $(this).attr('href') ).offset().top);
         contentBottom.push( $( $(this).attr('href') ).offset().top + $( $(this).attr('href') ).height() );
     })
